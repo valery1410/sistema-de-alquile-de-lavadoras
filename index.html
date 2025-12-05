@@ -13,7 +13,7 @@
     <nav class="navbar navbar-expand-lg navbar-dark bg-primary-dark sticky-top">
         <div class="container-fluid">
             <a class="navbar-brand" href="#">
-                <img src="assets/logo.svg" alt="Lavadoras Violetta" height="40" class="me-2">
+                <i class="fas fa-droplet" style="font-size: 2rem; color: #A7D3E8; margin-right: 10px;"></i>
                 <span>Lavadoras Violetta</span>
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
@@ -68,50 +68,75 @@
         </div>
     </nav>
 
-    <!-- Carrusel Hero -->
-    <div id="carouselHero" class="carousel slide carousel-hero" data-bs-ride="carousel">
+    <!-- Carrusel Hero - Solo Imágenes -->
+    <div id="carouselHero" class="carousel slide carousel-hero" data-bs-ride="carousel" data-bs-interval="5000">
+        <!-- Burbujas de fondo animadas -->
+        <div class="bubbles-background">
+            <div class="bubble-bg"></div>
+            <div class="bubble-bg"></div>
+            <div class="bubble-bg"></div>
+            <div class="bubble-bg"></div>
+            <div class="bubble-bg"></div>
+            <div class="bubble-bg"></div>
+            <div class="bubble-bg"></div>
+            <div class="bubble-bg"></div>
+        </div>
+
+        <!-- Textos de promoción lateral izquierda -->
+        <div class="promotion-text promo-left">
+            <div class="promo-badge">
+                <i class="fas fa-tag"></i>
+                <span>Descuento 20%</span>
+            </div>
+            <div class="promo-badge promo-delay-1">
+                <i class="fas fa-star"></i>
+                <span>Mejor Precio</span>
+            </div>
+            <div class="promo-badge promo-delay-2">
+                <i class="fas fa-bolt"></i>
+                <span>Envío Gratis</span>
+            </div>
+        </div>
+
+        <!-- Textos de promoción lateral derecha -->
+        <div class="promotion-text promo-right">
+            <div class="promo-badge">
+                <i class="fas fa-gift"></i>
+                <span>Oferta Especial</span>
+            </div>
+            <div class="promo-badge promo-delay-1">
+                <i class="fas fa-check-circle"></i>
+                <span>Alquiler Flexible</span>
+            </div>
+            <div class="promo-badge promo-delay-2">
+                <i class="fas fa-heart"></i>
+                <span>Con Amor</span>
+            </div>
+        </div>
+
         <div class="carousel-indicators">
-            <button type="button" data-bs-target="#carouselHero" data-bs-slide-to="0" class="active"></button>
+            <button type="button" data-bs-target="#carouselHero" data-bs-slide-to="0" class="active" aria-current="true"></button>
             <button type="button" data-bs-target="#carouselHero" data-bs-slide-to="1"></button>
             <button type="button" data-bs-target="#carouselHero" data-bs-slide-to="2"></button>
         </div>
         <div class="carousel-inner">
-            <div class="carousel-item active carousel-slide-1">
-                <div class="carousel-overlay"></div>
-                <div class="carousel-content">
-                    <h1>Lavadoras Violetta</h1>
-                    <p>La mejor solución en alquiler de lavadoras con tecnología de punta</p>
-                    <button class="btn btn-light btn-lg" data-bs-toggle="modal" data-bs-target="#rentalModal">
-                        <i class="fas fa-shopping-cart"></i> Realizar Pedido
-                    </button>
-                </div>
+            <!-- Slide 1 - Lavadoras Violetta -->
+            <div class="carousel-item active carousel-slide-1" style="background-image: url('assets/img/lavadora-azul.svg'); background-size: contain; background-repeat: no-repeat; background-position: center; min-height: 500px;">
             </div>
-            <div class="carousel-item carousel-slide-2">
-                <div class="carousel-overlay"></div>
-                <div class="carousel-content">
-                    <h2>Amplia Variedad</h2>
-                    <p>Desde modelos básicos hasta equipos de lujo con tecnología IA</p>
-                    <button class="btn btn-light btn-lg" onclick="document.getElementById('servicios').scrollIntoView({behavior: 'smooth'})">
-                        <i class="fas fa-star"></i> Conoce nuestros servicios
-                    </button>
-                </div>
+            <!-- Slide 2 - Amplia Variedad -->
+            <div class="carousel-item carousel-slide-2" style="background-image: url('assets/img/lavadora-azul.svg'); background-size: contain; background-repeat: no-repeat; background-position: center; min-height: 500px;">
             </div>
-            <div class="carousel-item carousel-slide-3">
-                <div class="carousel-overlay"></div>
-                <div class="carousel-content">
-                    <h2>Flexibilidad de Pago</h2>
-                    <p>Opciones de pago cómodas adaptadas a tu presupuesto</p>
-                    <button class="btn btn-light btn-lg" onclick="document.querySelector('[data-filter=all]').click(); document.querySelector('.gallery-grid').parentElement.parentElement.scrollIntoView({behavior: 'smooth'})">
-                        <i class="fas fa-percent"></i> Ver promociones
-                    </button>
-                </div>
+            <!-- Slide 3 - Lavadoras Violettas -->
+            <div class="carousel-item carousel-slide-3" style="background-image: url('assets/img/lavadora-azul.svg'); background-size: contain; background-repeat: no-repeat; background-position: center; min-height: 500px;">
             </div>
         </div>
         <button class="carousel-control-prev" type="button" data-bs-target="#carouselHero" data-bs-slide="prev">
             <span class="carousel-control-prev-icon"></span>
+            <span class="visually-hidden">Anterior</span>
         </button>
         <button class="carousel-control-next" type="button" data-bs-target="#carouselHero" data-bs-slide="next">
             <span class="carousel-control-next-icon"></span>
+            <span class="visually-hidden">Siguiente</span>
         </button>
     </div>
 
@@ -274,6 +299,7 @@
                     <h2 class="display-5 fw-bold mb-4">Nuestro Servicio</h2>
                     <p class="lead mb-3">Descubre nuestro servicio de alquiler de lavadoras</p>
                     <p class="fs-6 mb-4">Ideal para quienes necesitan una solución rápida, práctica y sin complicaciones. Ofrecemos equipos modernos, eficientes y listos para usar cuando los necesites.</p>
+                    <p class="fs-5 mb-4" style="font-style: italic; color: #A7D3E8; font-weight: 500;">💙 Limpieza con amor, precios con sentido.</p>
                     <ul class="list-unstyled">
                         <li class="mb-3">
                             <i class="fas fa-check-circle" style="color: #A7D3E8;"></i>
@@ -445,8 +471,10 @@
                 </div>
                 <div class="modal-body">
                     <div class="text-center">
-                        <div class="gallery-modal-placeholder mb-3" id="galleryModalImage">
-                            <i class="fas fa-image"></i>
+                        <div class="gallery-modal-placeholder mb-3" id="galleryModalImage" style="min-height: 300px; display: flex; align-items: center; justify-content: center;">
+                            <div class="spinner-border text-primary-dark" role="status">
+                                <span class="visually-hidden">Cargando...</span>
+                            </div>
                         </div>
                         <h4 id="galleryModalName" class="text-primary-dark mb-3">Nombre del servicio</h4>
                         <p id="galleryModalDescription" class="text-muted">Descripción del servicio</p>
@@ -530,9 +558,9 @@
             <div class="row">
                 <div class="col-md-6 mb-4">
                     <h3 class="mb-4">Contacto</h3>
-                    <p><i class="fas fa-phone"></i> Teléfono: +1 (555) 123-4567</p>
-                    <p><i class="fas fa-envelope"></i> Email: info@lavadorasvioletta.com</p>
-                    <p><i class="fas fa-map-marker-alt"></i> Dirección: Calle Principal 123, Ciudad</p>
+                    <p><i class="fas fa-phone"></i> Teléfono: 3114014564</p>
+                    <p><i class="fas fa-envelope"></i> Email: Lavadorasvioletta10@gmail.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Dirección: Cali/Alfonso Lopez</p>
                     <p><i class="fas fa-clock"></i> Horario: Lunes - Domingo 8:00 AM - 10:00 PM</p>
                 </div>
                 <div class="col-md-6">

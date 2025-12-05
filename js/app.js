@@ -241,10 +241,24 @@ function openGalleryModal(serviceName) {
         'Combo Pack Premium': 'Combo Pack Premium - Lavadora Premium + Secadora Estándar juntas, Descuento especial, Instalación incluida. Solución completa con máximas ventajas.',
         'Servicio Técnico': 'Servicio Técnico Premium - Atención prioritaria, Diagnóstico gratuito, Repuestos originales, Garantía de servicio. Mantenimiento y reparación especializados.'
     };
+
+    const images = {
+        'Lavadora Básica': 'img/lavadora Basica.png',
+        'Lavadora Premium': 'img/lavadora Premium.png',
+        'Lavadora Deluxe': 'img/lavadora Deluxe.png',
+        'Secadora Estándar': 'img/Secador estandar.png',
+        'Combo Pack Premium': 'img/combo pack premium.png',
+        'Servicio Técnico': 'img/servicio tecnico premium.png'
+    };
     
     document.getElementById('galleryModalTitle').textContent = serviceName;
     document.getElementById('galleryModalName').textContent = serviceName;
     document.getElementById('galleryModalDescription').textContent = descriptions[serviceName] || 'Servicio de calidad premium.';
+    
+    // Actualizar imagen dinámicamente
+    const imgContainer = document.getElementById('galleryModalImage');
+    const imgPath = images[serviceName] || 'img/lavadora Basica.png';
+    imgContainer.innerHTML = `<img src="${imgPath}" alt="${serviceName}" style="width: 100%;height: 100%;object-fit: contain;">`;
 }
 
 // Actualizar modal de alquiler desde galería

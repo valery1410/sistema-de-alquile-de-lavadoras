@@ -577,6 +577,199 @@ section h2::after {
 .carousel-hero {
     height: 600px;
     overflow: hidden;
+    position: relative;
+    background: linear-gradient(135deg, #2C5C84 0%, #4A7BA7 100%);
+}
+
+/* Burbujas de fondo animadas */
+.bubbles-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.bubble-bg {
+    position: absolute;
+    background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.1));
+    border-radius: 50%;
+    opacity: 0.4;
+    animation: floatBubble 8s infinite ease-in;
+    bottom: -100px;
+}
+
+.bubble-bg:nth-child(1) {
+    width: 80px;
+    height: 80px;
+    left: 10%;
+    animation-duration: 8s;
+    animation-delay: 0s;
+}
+
+.bubble-bg:nth-child(2) {
+    width: 100px;
+    height: 100px;
+    left: 20%;
+    animation-duration: 9s;
+    animation-delay: 1s;
+}
+
+.bubble-bg:nth-child(3) {
+    width: 60px;
+    height: 60px;
+    left: 30%;
+    animation-duration: 7.5s;
+    animation-delay: 0.5s;
+}
+
+.bubble-bg:nth-child(4) {
+    width: 90px;
+    height: 90px;
+    left: 40%;
+    animation-duration: 9.5s;
+    animation-delay: 1.5s;
+}
+
+.bubble-bg:nth-child(5) {
+    width: 70px;
+    height: 70px;
+    left: 50%;
+    animation-duration: 8.5s;
+    animation-delay: 0.8s;
+}
+
+.bubble-bg:nth-child(6) {
+    width: 95px;
+    height: 95px;
+    left: 60%;
+    animation-duration: 9.2s;
+    animation-delay: 1.2s;
+}
+
+.bubble-bg:nth-child(7) {
+    width: 75px;
+    height: 75px;
+    left: 70%;
+    animation-duration: 7.8s;
+    animation-delay: 0.3s;
+}
+
+.bubble-bg:nth-child(8) {
+    width: 85px;
+    height: 85px;
+    left: 85%;
+    animation-duration: 10s;
+    animation-delay: 2s;
+}
+
+@keyframes floatBubble {
+    0% {
+        bottom: -100px;
+        opacity: 0;
+        transform: translateX(0) scale(0.8);
+    }
+    10% {
+        opacity: 0.4;
+        transform: translateX(-30px) scale(1);
+    }
+    50% {
+        opacity: 0.4;
+        transform: translateX(40px);
+    }
+    90% {
+        opacity: 0.2;
+        transform: translateX(-20px) scale(1);
+    }
+    100% {
+        bottom: 100%;
+        opacity: 0;
+        transform: translateX(30px) scale(0.8);
+    }
+}
+
+/* Textos de promoción */
+.promotion-text {
+    position: absolute;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+    pointer-events: auto;
+}
+
+.promo-left {
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.promo-right {
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.promo-badge {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 12px 15px;
+    border-radius: 25px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    color: #2C5C84;
+    font-size: 0.85rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    animation: slideInFromSide 0.6s ease-out forwards;
+    opacity: 0;
+    white-space: nowrap;
+}
+
+.promo-badge i {
+    font-size: 1rem;
+}
+
+.promo-left .promo-badge {
+    animation: slideInFromLeft 0.6s ease-out forwards;
+}
+
+.promo-right .promo-badge {
+    animation: slideInFromRight 0.6s ease-out forwards;
+}
+
+.promo-delay-1 {
+    animation-delay: 0.3s !important;
+}
+
+.promo-delay-2 {
+    animation-delay: 0.6s !important;
+}
+
+@keyframes slideInFromLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInFromRight {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
 }
 
 .carousel-item {
@@ -585,6 +778,44 @@ section h2::after {
     display: flex;
     align-items: center;
     justify-content: center;
+    opacity: 1;
+    transition: opacity 0.6s ease-in-out;
+    background-color: #f8f9fa;
+}
+
+.carousel-item.active {
+    opacity: 1;
+}
+
+.carousel-image-container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 2;
+    position: relative;
+}
+
+.carousel-image {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    animation: zoomIn 0.8s ease-out;
+}
+
+@keyframes zoomIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
 }
 
 .carousel-slide-1 {
@@ -597,54 +828,6 @@ section h2::after {
 
 .carousel-slide-3 {
     background: linear-gradient(135deg, #2C5C84 0%, #A7D3E8 100%);
-}
-
-.carousel-overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: rgba(44, 92, 132, 0.3);
-    z-index: 1;
-}
-
-.carousel-content {
-    position: relative;
-    z-index: 2;
-    text-align: center;
-    color: white;
-    max-width: 900px;
-    padding: 60px 30px;
-    animation: slideUp 0.8s ease-out;
-}
-
-.carousel-content h1,
-.carousel-content h2 {
-    font-size: clamp(2rem, 8vw, 4rem);
-    font-weight: 700;
-    margin-bottom: 20px;
-    line-height: 1.2;
-    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
-}
-
-.carousel-content p {
-    font-size: clamp(0.9rem, 3vw, 1.3rem);
-    margin-bottom: 30px;
-    line-height: 1.6;
-    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.2);
-    letter-spacing: 0.5px;
-}
-
-@keyframes slideUp {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
 }
 
 .carousel-indicators {
@@ -866,5 +1049,136 @@ section.bg-primary-dark ul li i {
     .gallery-modal-placeholder {
         height: 200px;
         font-size: 60px;
+    }
+}
+
+/* ============================================
+   Burbujas Animadas
+   ============================================ */
+
+.bubbles-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.bubble {
+    position: absolute;
+    bottom: -100px;
+    background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.1));
+    border-radius: 50%;
+    opacity: 0.6;
+    animation: rise 6s infinite ease-in;
+}
+
+.bubble::before {
+    content: '';
+    position: absolute;
+    top: 10%;
+    left: 10%;
+    width: 30%;
+    height: 30%;
+    background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.8), transparent);
+    border-radius: 50%;
+}
+
+.bubble:nth-child(1) {
+    width: 50px;
+    height: 50px;
+    left: 10%;
+    animation-duration: 6s;
+    animation-delay: 0s;
+}
+
+.bubble:nth-child(2) {
+    width: 80px;
+    height: 80px;
+    left: 20%;
+    animation-duration: 7s;
+    animation-delay: 1s;
+}
+
+.bubble:nth-child(3) {
+    width: 60px;
+    height: 60px;
+    left: 30%;
+    animation-duration: 6.5s;
+    animation-delay: 0.5s;
+}
+
+.bubble:nth-child(4) {
+    width: 70px;
+    height: 70px;
+    left: 40%;
+    animation-duration: 7.5s;
+    animation-delay: 1.5s;
+}
+
+.bubble:nth-child(5) {
+    width: 55px;
+    height: 55px;
+    left: 50%;
+    animation-duration: 6.8s;
+    animation-delay: 0.8s;
+}
+
+.bubble:nth-child(6) {
+    width: 75px;
+    height: 75px;
+    left: 60%;
+    animation-duration: 7.2s;
+    animation-delay: 1.2s;
+}
+
+.bubble:nth-child(7) {
+    width: 65px;
+    height: 65px;
+    left: 70%;
+    animation-duration: 6.3s;
+    animation-delay: 0.3s;
+}
+
+.bubble:nth-child(8) {
+    width: 85px;
+    height: 85px;
+    left: 80%;
+    animation-duration: 7.8s;
+    animation-delay: 1.8s;
+}
+
+.bubble:nth-child(9) {
+    width: 45px;
+    height: 45px;
+    left: 90%;
+    animation-duration: 6.5s;
+    animation-delay: 1s;
+}
+
+@keyframes rise {
+    0% {
+        bottom: -100px;
+        opacity: 0;
+        transform: translateX(0) scale(0.8);
+    }
+    10% {
+        opacity: 0.6;
+        transform: translateX(-20px) scale(1);
+    }
+    50% {
+        opacity: 0.6;
+        transform: translateX(30px);
+    }
+    90% {
+        opacity: 0.2;
+        transform: translateX(-10px) scale(1);
+    }
+    100% {
+        bottom: 100%;
+        opacity: 0;
+        transform: translateX(20px) scale(0.8);
     }
 }
